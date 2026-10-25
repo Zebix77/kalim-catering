@@ -1,0 +1,56 @@
+---
+import { Icon } from 'astro-icon/components';
+import { business } from '../data/business';
+import Logo from './Logo.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-white/5 bg-ink-950 pt-16 pb-28 md:pb-16">
+  <div class="mx-auto grid max-w-7xl gap-12 px-4 md:grid-cols-[1.5fr_1fr_1fr] md:px-8">
+    <div class="flex flex-col gap-4">
+      <Logo />
+      <p class="font-display text-lg tracking-wide text-gold-400">{business.tagline}</p>
+      <p class="max-w-xs text-sm leading-relaxed text-cream-400">
+        Authentic halal Pakistani and Indian catering, cooked in Birmingham.
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-3 text-sm text-cream-200">
+      <p class="flex items-start gap-2">
+        <Icon name="ph:map-pin" class="mt-0.5 size-4 shrink-0 text-cream-400" aria-hidden="true" />
+        <span>
+          {business.address.street}
+          <br />
+          {`${business.address.city} ${business.address.postcode}`}
+        </span>
+      </p>
+      <p class="flex items-start gap-2">
+        <Icon name="ph:clock" class="mt-0.5 size-4 shrink-0 text-cream-400" aria-hidden="true" />
+        {business.hours}
+      </p>
+      <a href="/menu" class="mt-2 text-cream-50 underline-offset-4 hover:underline">
+        See the menu
+      </a>
+    </div>
+
+    <div class="flex flex-col gap-4">
+      <p class="text-sm text-cream-200">Follow our kitchen</p>
+      <div class="flex gap-3">
+        {business.socials.map((social) => (
+          <a
+            href={social.href}
+            class="grid size-11 place-items-center rounded-xl border border-white/10 text-cream-200 transition duration-300 hover:-translate-y-0.5 hover:border-gold-400 hover:text-gold-400"
+            aria-label={social.label}
+          >
+            <Icon name={social.icon} class="size-5" aria-hidden="true" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <p class="mx-auto mt-16 max-w-7xl px-4 text-xs text-cream-400 md:px-8">
+    {`© ${year} ${business.name}`}
+  </p>
+</footer>

@@ -1,0 +1,37 @@
+---
+import { Icon } from 'astro-icon/components';
+import { business } from '../data/business';
+import WhatsAppButton from './WhatsAppButton.astro';
+---
+
+<section class="px-4 py-16 md:px-8 md:py-24">
+  <div
+    data-reveal
+    class="relative mx-auto max-w-7xl overflow-hidden rounded-xl bg-brand-600 px-6 py-14 md:px-16 md:py-20"
+  >
+    <!-- Soft light falloff so the red block has depth rather than a flat fill. -->
+    <div
+      class="pointer-events-none absolute -top-1/2 -right-1/4 size-[36rem] rounded-full bg-brand-400/40 blur-3xl"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative max-w-2xl">
+      <h2 class="font-display text-4xl leading-[1.1] font-semibold tracking-tight md:text-6xl">
+        Ready to order?
+      </h2>
+      <p class="mt-5 text-lg leading-relaxed text-white/85">
+        Send us your date and guest numbers on WhatsApp, or give us a ring.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <WhatsAppButton variant="light" />
+        <a
+          href={business.phone.href}
+          class="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-white/40 px-6 font-medium whitespace-nowrap text-white transition duration-300 ease-out-expo hover:-translate-y-0.5 hover:bg-white/10 active:scale-[0.98]"
+        >
+          <Icon name="ph:phone" class="size-5" aria-hidden="true" />
+          Call {business.phone.display}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

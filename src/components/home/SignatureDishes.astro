@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+// TODO: swap for real photos of each dish. For now each card zooms into a different part
+// of the buffet photo (`focus` is the point it zooms towards).
+import buffet from '../../assets/hero/hero-mobile.jpg';
+
+const dishes = [
+  { name: 'Chicken Curry', group: 'Curries', focus: '28% 79%', zoom: 'scale-[2.1]' },
+  { name: 'Chicken Pilau', group: 'Rice', focus: '55% 61%', zoom: 'scale-[2.6]' },
+  { name: 'Shish Kebab', group: 'Starters', focus: '68% 53%', zoom: 'scale-[3]' },
+  { name: 'Samosa & Pakora', group: 'Starters', focus: '78% 47%', zoom: 'scale-[3.2]' },
+];
+
+// Desktop bento: first dish is the large tile, the last spans the bottom row.
+const desktopCell = [
+  'md:col-span-1 md:row-span-2',
+  'md:col-span-1',
+  'md:col-span-1',
+  'md:col-span-2',
+];
+---
+
+<section class="py-16 md:py-28">
+  <div class="mx-auto max-w-7xl px-4 md:px-8">
+    <h2
+      data-reveal
+      class="font-display text-4xl leading-[1.1] font-semibold tracking-tight md:text-6xl"
+    >
+      Signature dishes
+    </h2>
+    <p
+      data-reveal
+      class="mt-6 max-w-xl text-lg leading-relaxed text-cream-200"
+      style="--delay:120ms"
+    >
+      The dishes guests come back for, cooked the way they are at home.
+    </p>
+  </div>
+
+  <!-- Mobile: swipeable row. Desktop: asymmetric bento. -->
+  <ul class="mt-12 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto scroll-smooth px-4 pb-4 [scrollbar-width:none] md:mx-auto md:grid md:max-w-7xl md:grid-cols-[1.4fr_1fr_1fr] md:grid-rows-[300px_300px] md:overflow-visible md:px-8 md:pb-0">
+    {dishes.map((dish, i) => (
+      <li
+        data-reveal="image"
+        class:list={[
+          'group relative w-[78%] shrink-0 snap-start overflow-hidden rounded-xl bg-ink-800 max-md:aspect-[4/5] md:w-auto',
+          desktopCell[i],
+        ]}
+        style={`--delay:${i * 90}ms`}
+      >
+        <div data-reveal-zoom class="absolute inset-0 group-hover:scale-110">
+          <Image
+            src={buffet}
+            alt={dish.name}
+            widths={[600, 1000]}
+            sizes="(min-width: 768px) 40vw, 78vw"
+            class:list={['size-full object-cover', dish.zoom]}
+            style={`transform-origin:${dish.focus}`}
+          />
+        </div>
+        <div
+          class="absolute inset-0 bg-linear-to-t from-ink-950/90 via-ink-950/10 to-transparent"
+          aria-hidden="true"
+        />
+        <div class="absolute inset-x-0 bottom-0 p-5 md:p-6">
+          <p class="text-sm text-gold-400">{dish.group}</p>
+          <h3 class="mt-1 font-display text-2xl font-semibold tracking-wide md:text-3xl">
+            {dish.name}
+          </h3>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

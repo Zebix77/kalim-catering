@@ -1,25 +1,58 @@
 ---
+import { Font } from 'astro:assets';
 import '../styles/global.css';
+import CallButton from '../components/CallButton.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 
 interface Props {
   title: string;
   description: string;
+  /** Header floats transparently over a full-bleed hero. */
+  overlayHeader?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, overlayHeader = false } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en-GB">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b0b0c" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
+    <Font cssVariable="--font-raleway" preload />
+    <Font cssVariable="--font-montserrat" preload />
     <title>{title}</title>
   </head>
   <body class="min-h-dvh antialiased">
+    <SiteHeader overlay={overlayHeader} />
     <slot />
+    <SiteFooter />
+    <CallButton />
+
+    <script>
+      // Reveal-on-scroll: elements with [data-reveal] fade up once as they enter the viewport.
+      const root = document.documentElement;
+      const targets = document.querySelectorAll<HTMLElement>('[data-reveal]');
+
+      if ('IntersectionObserver' in window && targets.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          },
+          { rootMargin: '0px 0px -10% 0px', threshold: 0.15 },
+        );
+        targets.forEach((el) => observer.observe(el));
+        root.classList.add('reveal-ready');
+      }
+    </script>
   </body>
 </html>

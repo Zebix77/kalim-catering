@@ -1,13 +1,20 @@
 ---
+import Functions from '../components/home/Functions.astro';
+import Hero from '../components/home/Hero.astro';
+import SignatureDishes from '../components/home/SignatureDishes.astro';
+import ReadyToOrder from '../components/ReadyToOrder.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Kalim's Catering | Halal Pakistani & Indian Catering in Birmingham"
-  description="Halal Pakistani and Indian catering in Birmingham for weddings, birthdays and funerals."
+  title="Kalim Catering | Halal Pakistani & Indian Catering in Birmingham"
+  description="Authentic halal Pakistani and Indian catering in Birmingham for any function, from family gatherings to the biggest weddings."
+  overlayHeader
 >
-  <main class="px-4 py-12">
-    <h1 class="text-3xl font-bold">Kalim's Catering</h1>
-    <p class="mt-2">Placeholder page. Real design lands once branding and menu are in.</p>
+  <main>
+    <Hero />
+    <Functions />
+    <SignatureDishes />
+    <ReadyToOrder />
   </main>
 </BaseLayout>

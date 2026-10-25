@@ -1,0 +1,122 @@
+---
+import { Icon } from 'astro-icon/components';
+import { business } from '../data/business';
+import Logo from './Logo.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+
+interface Props {
+  overlay?: boolean;
+}
+
+const { overlay = false } = Astro.props;
+
+const links = [
+  { label: 'Home', href: '/' },
+  { label: 'Menu', href: '/menu' },
+  { label: 'Functions', href: '/#functions' },
+];
+---
+
+<!-- Sentinel: when it scrolls out of view the header gains a solid background. -->
+<div data-header-sentinel class="absolute top-0 h-px w-full" aria-hidden="true"></div>
+
+<header
+  data-site-header
+  data-overlay={overlay ? '' : undefined}
+  class:list={[
+    'top-0 z-40 w-full transition-colors duration-500',
+    overlay ? 'fixed' : 'sticky border-b border-white/5 bg-ink-950/90 backdrop-blur-md',
+    'data-scrolled:border-b data-scrolled:border-white/5 data-scrolled:bg-ink-950/85 data-scrolled:backdrop-blur-md',
+  ]}
+>
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:h-[72px] md:px-8">
+    <Logo />
+
+    <nav class="hidden items-center gap-8 lg:flex" aria-label="Main">
+      {links.slice(1).map((link) => (
+        <a href={link.href} class="text-sm text-cream-200 transition-colors hover:text-gold-400">
+          {link.label}
+        </a>
+      ))}
+      <WhatsAppButton class="h-10 px-4 text-sm" />
+    </nav>
+
+    <button
+      type="button"
+      data-menu-open
+      class="grid size-11 place-items-center rounded-xl border border-white/15 bg-ink-950/40 backdrop-blur-sm transition active:scale-95 lg:hidden"
+      aria-label="Open navigation"
+      aria-haspopup="dialog"
+    >
+      <Icon name="ph:list" class="size-6" aria-hidden="true" />
+    </button>
+  </div>
+</header>
+
+<dialog
+  data-menu-dialog
+  aria-label="Navigation"
+  class="m-0 h-dvh max-h-none w-full max-w-none bg-ink-950 p-0 text-cream-50 opacity-0 transition-[opacity,display,overlay] transition-discrete duration-300 backdrop:bg-black/70 open:opacity-100 starting:open:opacity-0"
+>
+  <div class="flex h-full flex-col px-4 pt-3 pb-8">
+    <div class="flex h-14 items-center justify-between">
+      <Logo />
+      <button
+        type="button"
+        data-menu-close
+        class="grid size-11 place-items-center rounded-xl border border-white/15 transition active:scale-95"
+        aria-label="Close navigation"
+      >
+        <Icon name="ph:x" class="size-6" aria-hidden="true" />
+      </button>
+    </div>
+
+    <nav class="mt-12 flex flex-col gap-2" aria-label="Main">
+      {links.map((link, i) => (
+        <a
+          href={link.href}
+          data-menu-link
+          class="flex items-center justify-between rounded-xl px-1 py-3 font-display text-4xl font-semibold tracking-wide transition-colors hover:text-gold-400"
+          style={`--delay:${80 + i * 60}ms`}
+        >
+          {link.label}
+          <Icon name="ph:arrow-up-right" class="size-6 text-cream-400" aria-hidden="true" />
+        </a>
+      ))}
+    </nav>
+
+    <div class="mt-auto flex flex-col gap-6">
+      <WhatsAppButton class="w-full" />
+      <div class="flex items-center gap-3">
+        {business.socials.map((social) => (
+          <a
+            href={social.href}
+            class="grid size-11 place-items-center rounded-xl border border-white/10 text-cream-200 transition hover:border-gold-400 hover:text-gold-400"
+            aria-label={social.label}
+          >
+            <Icon name={social.icon} class="size-5" aria-hidden="true" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const sentinel = document.querySelector('[data-header-sentinel]');
+  const dialog = document.querySelector<HTMLDialogElement>('[data-menu-dialog]');
+
+  if (header && sentinel && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      header.toggleAttribute('data-scrolled', !entry?.isIntersecting);
+    }).observe(sentinel);
+  }
+
+  document.querySelector('[data-menu-open]')?.addEventListener('click', () => dialog?.showModal());
+  document.querySelector('[data-menu-close]')?.addEventListener('click', () => dialog?.close());
+  // Close after choosing a link, so in-page anchors (/#functions) aren't hidden behind the menu.
+  dialog?.querySelectorAll('[data-menu-link]').forEach((link) => {
+    link.addEventListener('click', () => dialog.close());
+  });
+</script>

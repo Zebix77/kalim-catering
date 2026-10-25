@@ -1,0 +1,73 @@
+---
+import { getImage } from 'astro:assets';
+import { business } from '../../data/business';
+import heroDesktop from '../../assets/hero/hero-desktop.jpg';
+import heroMobile from '../../assets/hero/hero-mobile.jpg';
+import WhatsAppButton from '../WhatsAppButton.astro';
+
+// Art direction: portrait photo on phones/tablets held upright, landscape everywhere else.
+const mobile = await getImage({ src: heroMobile, widths: [640, 960, 1280, 1792], format: 'webp' });
+const desktop = await getImage({ src: heroDesktop, widths: [1280, 1920, 2752], format: 'webp' });
+const portraitQuery = '(max-width: 1023px) and (orientation: portrait)';
+---
+
+<section class="relative isolate flex min-h-[100dvh] items-end overflow-hidden md:items-center">
+  <picture class="absolute inset-0 -z-20">
+    <source media={portraitQuery} srcset={mobile.srcSet.attribute} sizes="100vw" />
+    <source srcset={desktop.srcSet.attribute} sizes="100vw" />
+    <img
+      src={desktop.src}
+      alt="A buffet of chicken curry, pilau rice, shish kebabs, samosas and fresh roti in steel chafing dishes"
+      class="size-full animate-hero-zoom object-cover object-[60%_center]"
+      fetchpriority="high"
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+
+  <!-- Darkening layers so the copy always wins over the photo. -->
+  <div class="absolute inset-0 -z-10 bg-ink-950/25" aria-hidden="true"></div>
+  <div
+    class="absolute inset-0 -z-10 bg-linear-to-t from-ink-950/95 from-10% via-ink-950/55 via-45% to-transparent to-75% md:bg-linear-to-r md:from-ink-950/90 md:from-0% md:via-ink-950/50 md:via-40% md:to-transparent md:to-80%"
+    aria-hidden="true"
+  ></div>
+
+  <div class="mx-auto w-full max-w-7xl px-4 pt-28 pb-28 md:px-8 md:pt-24 md:pb-16">
+    <div class="max-w-xl">
+      <p
+        class="animate-fade-up text-xs font-medium tracking-[0.2em] text-gold-400 uppercase"
+        style="animation-delay: 100ms"
+      >
+        Halal catering in Birmingham
+      </p>
+
+      <h1
+        class="mt-4 animate-fade-up font-display text-5xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl"
+        style="animation-delay: 220ms"
+      >
+        {business.tagline}
+      </h1>
+
+      <p
+        class="mt-5 max-w-md animate-fade-up text-lg leading-relaxed text-cream-200"
+        style="animation-delay: 360ms"
+      >
+        Authentic Pakistani and Indian food for any function, from family gatherings to the biggest
+        weddings.
+      </p>
+
+      <div
+        class="mt-8 flex animate-fade-up flex-col gap-3 sm:flex-row"
+        style="animation-delay: 500ms"
+      >
+        <WhatsAppButton />
+        <a
+          href="/menu"
+          class="inline-flex h-12 items-center justify-center rounded-xl border border-white/25 bg-white/5 px-6 font-medium whitespace-nowrap text-cream-50 backdrop-blur-sm transition duration-300 ease-out-expo hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/10 active:scale-[0.98]"
+        >
+          See the menu
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

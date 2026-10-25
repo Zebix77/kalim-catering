@@ -1,0 +1,28 @@
+---
+import { Icon } from 'astro-icon/components';
+import { business } from '../data/business';
+
+interface Props {
+  /** `solid` = brand red fill, `light` = white fill for use on red backgrounds. */
+  variant?: 'solid' | 'light';
+  class?: string;
+}
+
+const { variant = 'solid', class: className } = Astro.props;
+---
+
+<a
+  href={business.whatsapp.href}
+  target="_blank"
+  rel="noopener"
+  class:list={[
+    'inline-flex h-12 items-center justify-center gap-2 rounded-xl px-6 font-medium whitespace-nowrap transition duration-300 ease-out-expo active:scale-[0.98]',
+    variant === 'solid' &&
+      'bg-brand-600 text-white shadow-[0_10px_30px_-10px] shadow-brand-600/60 hover:-translate-y-0.5 hover:bg-brand-700',
+    variant === 'light' && 'bg-cream-50 text-brand-700 hover:-translate-y-0.5 hover:bg-white',
+    className,
+  ]}
+>
+  <Icon name="ph:whatsapp-logo" class="size-5" aria-hidden="true" />
+  WhatsApp us
+</a>

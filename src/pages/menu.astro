@@ -1,0 +1,59 @@
+---
+import cateringMenu from '../assets/menu/catering-menu.jpg';
+import takeawayMenu from '../assets/menu/takeaway-menu.jpg';
+import MenuBoard from '../components/MenuBoard.astro';
+import ReadyToOrder from '../components/ReadyToOrder.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Menu | Kalim Catering, Birmingham"
+  description="Kalim Catering's catering and takeaway menus: starters, curries, rice, desserts and party packages. All halal."
+>
+  <main class="pt-12 md:pt-20">
+    <div class="mx-auto max-w-7xl px-4 md:px-8">
+      <h1 class="animate-fade-up font-display text-5xl leading-[1.05] font-semibold tracking-tight md:text-7xl">
+        Our menu
+      </h1>
+      <p
+        class="mt-5 max-w-lg animate-fade-up text-lg leading-relaxed text-cream-200"
+        style="animation-delay: 120ms"
+      >
+        Everything is halal and cooked fresh. Tap a menu to see it full size.
+      </p>
+
+      <div class="mt-12 grid gap-12 md:grid-cols-2 md:gap-8">
+        <MenuBoard
+          id="catering"
+          title="Catering menu"
+          image={cateringMenu}
+          alt="Catering menu: starters, curries, rice and desserts priced per piece or per kilo, plus party packages."
+        />
+        <MenuBoard
+          id="takeaway"
+          title="Takeaway menu"
+          image={takeawayMenu}
+          alt="Takeaway menu, open 7 days 10am to 7pm: samosas, kebabs, curries, rice, roti, naan and drinks."
+          delay={120}
+        />
+      </div>
+    </div>
+
+    <ReadyToOrder />
+  </main>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-board-open]').forEach((button) => {
+    const dialog = document.querySelector<HTMLDialogElement>(
+      `[data-board-dialog="${button.dataset.boardOpen}"]`,
+    );
+    if (!dialog) return;
+    button.addEventListener('click', () => dialog.showModal());
+    dialog.querySelector('[data-board-close]')?.addEventListener('click', () => dialog.close());
+    // Tapping the dark area around the image closes it too.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog || event.target === dialog.firstElementChild) dialog.close();
+    });
+  });
+</script>

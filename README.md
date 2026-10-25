@@ -1,6 +1,6 @@
-# Kalim's Catering
+# Kalim Catering
 
-Website for Kalim's Catering, Birmingham. Built with Astro, TypeScript and Tailwind CSS, and
+Website for Kalim Catering, Birmingham. Built with Astro, TypeScript and Tailwind CSS, and
 deployed to Cloudflare.
 
 ```sh
