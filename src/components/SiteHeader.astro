@@ -111,7 +111,7 @@ const { overlay = false } = Astro.props;
     dialog?.querySelector<HTMLButtonElement>('[data-menu-close]')?.focus();
   });
   document.querySelector('[data-menu-close]')?.addEventListener('click', () => dialog?.close());
-  // Close after choosing a link, so in-page anchors (/#functions) aren't hidden behind the menu.
+  // Close after choosing a link, in case it points at the page that is already open.
   dialog?.querySelectorAll('[data-menu-link]').forEach((link) => {
     link.addEventListener('click', () => dialog.close());
   });

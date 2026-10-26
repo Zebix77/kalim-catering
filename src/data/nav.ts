@@ -8,6 +8,5 @@ export interface NavLink {
 export const navLinks: readonly NavLink[] = [
   { label: 'Home', href: '/' },
   { label: 'Menu', href: '/menu' },
-  { label: 'Functions', href: '/#functions' },
   { label: 'About us', href: '/about' },
 ];
