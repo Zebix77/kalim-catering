@@ -1,6 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { business } from '../data/business';
+import { navLinks } from '../data/nav';
 import CallButton from './CallButton.astro';
 import Logo from './Logo.astro';
 import WhatsAppButton from './WhatsAppButton.astro';
@@ -10,12 +11,6 @@ interface Props {
 }
 
 const { overlay = false } = Astro.props;
-
-const links = [
-  { label: 'Home', href: '/' },
-  { label: 'Menu', href: '/menu' },
-  { label: 'Functions', href: '/#functions' },
-];
 ---
 
 <!-- Sentinel: when it scrolls out of view the header gains a solid background. -->
@@ -69,7 +64,7 @@ const links = [
     </div>
 
     <nav class="mt-12 flex flex-col gap-2" aria-label="Main">
-      {links.map((link, i) => (
+      {navLinks.map((link, i) => (
         <a
           href={link.href}
           data-menu-link

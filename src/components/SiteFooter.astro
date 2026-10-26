@@ -3,13 +3,15 @@ import Highlight from './Highlight.astro';
 import Logo from './Logo.astro';
 import { Icon } from 'astro-icon/components';
 import { business } from '../data/business';
+import { navLinks } from '../data/nav';
 
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-white/5 bg-ink-950 pt-16 pb-28 md:pb-16">
-  <div class="mx-auto grid max-w-7xl gap-12 px-4 md:grid-cols-[1.5fr_1fr_1fr] md:px-8">
-    <div class="flex flex-col items-start gap-4">
+<footer class="border-t border-white/5 bg-ink-950 pt-16 pb-28 md:pb-12">
+  <!-- Brand column, then three columns that share the same label style and top line. -->
+  <div class="mx-auto grid max-w-7xl grid-cols-2 gap-x-8 gap-y-12 px-4 md:px-8 lg:grid-cols-[1.6fr_1.4fr_1fr_1fr]">
+    <div class="col-span-2 flex flex-col items-start gap-4 lg:col-span-1">
       <Logo class="h-14" loading="lazy" />
       <p class="font-display text-lg tracking-wide text-gold-400">{business.tagline}</p>
       <p class="max-w-xs text-sm leading-relaxed text-cream-400">
@@ -18,27 +20,44 @@ const year = new Date().getFullYear();
       </p>
     </div>
 
-    <div class="flex flex-col gap-3 text-sm text-cream-200">
-      <p class="flex items-start gap-2">
-        <Icon name="ph:map-pin" class="mt-0.5 size-4 shrink-0 text-cream-400" aria-hidden="true" />
-        <span>
-          {business.address.street}
-          <br />
-          {`${business.address.city} ${business.address.postcode}`}
-        </span>
-      </p>
-      <p class="flex items-start gap-2">
-        <Icon name="ph:clock" class="mt-0.5 size-4 shrink-0 text-cream-400" aria-hidden="true" />
-        {business.hours}
-      </p>
-      <a href="/menu" class="mt-2 text-cream-50 underline-offset-4 hover:underline">
-        See menu
-      </a>
+    <div class="col-span-2 lg:col-span-1">
+      <h2 class="text-xs font-semibold tracking-[0.2em] text-cream-400 uppercase">Visit us</h2>
+      <div class="mt-5 flex flex-col gap-3 text-sm text-cream-200">
+        <p class="flex items-start gap-2">
+          <Icon
+            name="ph:map-pin"
+            class="mt-0.5 size-4 shrink-0 text-cream-400"
+            aria-hidden="true"
+          />
+          <span>
+            {business.address.street}
+            <br />
+            {`${business.address.city} ${business.address.postcode}`}
+          </span>
+        </p>
+        <p class="flex items-start gap-2">
+          <Icon name="ph:clock" class="mt-0.5 size-4 shrink-0 text-cream-400" aria-hidden="true" />
+          {business.hours}
+        </p>
+      </div>
     </div>
 
-    <div class="flex flex-col gap-4">
-      <p class="text-sm text-cream-200">Follow us</p>
-      <div class="flex gap-3">
+    <nav aria-label="Footer">
+      <h2 class="text-xs font-semibold tracking-[0.2em] text-cream-400 uppercase">Explore</h2>
+      <ul class="mt-5 flex flex-col gap-3 text-sm text-cream-200">
+        {navLinks.map((link) => (
+          <li>
+            <a href={link.href} class="transition-colors hover:text-gold-400">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="text-xs font-semibold tracking-[0.2em] text-cream-400 uppercase">Follow us</h2>
+      <div class="mt-5 flex gap-3">
         {business.socials.map((social) => (
           <a
             href={social.href}
@@ -52,7 +71,9 @@ const year = new Date().getFullYear();
     </div>
   </div>
 
-  <p class="mx-auto mt-16 max-w-7xl px-4 text-xs text-cream-400 md:px-8">
-    {`© ${year} ${business.name}`}
-  </p>
+  <div class="mx-auto mt-16 max-w-7xl px-4 md:px-8">
+    <p class="border-t border-white/5 pt-6 text-xs text-cream-400">
+      {`© ${year} ${business.name}`}
+    </p>
+  </div>
 </footer>

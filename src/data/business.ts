@@ -22,7 +22,7 @@ export const business = {
     city: 'Birmingham',
     postcode: 'B6 7EF',
   },
-  hours: 'Takeaway open 7 days, 10am - 7pm',
+  hours: 'Takeout open 7 days, 10am - 7pm',
   socials: [
     { label: 'TikTok', href: 'https://www.tiktok.com/@kalimscatering', icon: 'ph:tiktok-logo' },
     {

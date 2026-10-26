@@ -1,0 +1,27 @@
+---
+import Highlight from '../components/Highlight.astro';
+import ReadyToOrder from '../components/ReadyToOrder.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<!-- TODO: replace the placeholder copy and description with the owner's About us text. -->
+<BaseLayout
+  title="About us | Kalim Catering, Birmingham"
+  description="The story behind Kalim Catering, halal Pakistani catering in Birmingham."
+>
+  <main class="pt-12 md:pt-20">
+    <div class="mx-auto max-w-7xl px-4 md:px-8">
+      <h1 class="animate-fade-up font-display text-5xl leading-[1.05] font-semibold tracking-tight md:text-7xl">
+        About <Highlight>us</Highlight>
+      </h1>
+      <p
+        class="mt-5 max-w-lg animate-fade-up text-lg leading-relaxed text-cream-200"
+        style="animation-delay: 120ms"
+      >
+        Our story is coming soon.
+      </p>
+    </div>
+
+    <ReadyToOrder />
+  </main>
+</BaseLayout>

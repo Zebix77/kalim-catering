@@ -12,16 +12,20 @@ business a digital presence. It is not a web shop.
   business caters any kind of function, from small family gatherings to weddings of thousands.
   **No corporate events.** Never state minimum or maximum guest numbers, and never make the
   business look small.
-- **Pages:** home and menu. Keep it lean; the client is non-technical and can't maintain content.
+- **Pages:** home, menu and about us (`/about`, copy to come from the owner). Page links live in
+  `src/data/nav.ts` (mobile menu and footer). Keep it lean; the client is non-technical and can't
+  maintain content.
 - **Brand name is "Kalim Catering"** (no apostrophe-s). The site's tagline is **"There for Every
   Occasion"** (hero headline and footer). Don't use the old shop-sign slogan "Feast Without Limits".
 - **No "Contact us" pages or generic form flows.** Primary action: WhatsApp (Kalim's mobile,
   07476 871781). Secondary: the yellow "See menu" button (owner wants people to see the menu
   before calling). Calls go to the shop landline (0121 327 1763): a floating button on phones and
   tablets, and in the header on desktop. The desktop header is only the logo and that button.
-- **Menu = the client's own menu images**, not per-item data. No calculator, no quotes, no prices
-  in code. Updating the menu means swapping an image file. After the menu, show a "ready to order"
-  prompt. Source is the two wall boards (takeout + catering) only.
+- **Menu = the client's own menu images.** No calculator, no quotes, no per-dish prices.
+  Updating the menu means swapping an image file. Source is the two wall boards (takeout +
+  catering) only. After the menu, show a "ready to order" prompt. Below that, the menu page lists
+  the dish names and the three catering package prices as text, mainly for search engines
+  (`src/data/menu.ts`); keep it in step with the boards.
 - **Social:** link TikTok (their largest audience) and their other platforms. Don't hard-code
   follower counts that go stale.
 - **Media:** 5–10 photos at most, optimised through `astro:assets`. **No self-hosted video.**
