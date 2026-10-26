@@ -16,8 +16,9 @@ business a digital presence. It is not a web shop.
 - **Brand name is "Kalim Catering"** (no apostrophe-s). The site's tagline is **"There for Every
   Occasion"** (hero headline and footer). Don't use the old shop-sign slogan "Feast Without Limits".
 - **No "Contact us" pages or generic form flows.** Primary action: WhatsApp (Kalim's mobile,
-  07476 871781). Secondary: view the menu. A floating call button dials the shop landline
-  (0121 327 1763) and stays on screen on mobile.
+  07476 871781). Secondary: the yellow "See menu" button (owner wants people to see the menu
+  before calling). Calls go to the shop landline (0121 327 1763): a floating button on phones and
+  tablets, and in the header on desktop. The desktop header is only the logo and that button.
 - **Menu = the client's own menu images**, not per-item data. No calculator, no quotes, no prices
   in code. Updating the menu means swapping an image file. After the menu, show a "ready to order"
   prompt. Source is the two wall boards (takeout + catering) only.
@@ -27,10 +28,11 @@ business a digital presence. It is not a web shop.
   Exception: four TikTok videos under the hero (`src/data/tiktok.ts`). They show stills only and
   load TikTok's player on tap, playing uncropped at 9:16. No privacy note (owner's decision).
 - **Language:** English only, business casual tone. Describe the food as Pakistani, **never "Indian"**.
-- **Branding:** use the client's existing logo, colours and type. Don't invent a new visual direction.
-  Brand red `#F60002`, white, and the yellow from their menu boards as the accent. The logo is the red-and-yellow
-  "KC" monogram, `src/assets/brand/logo-final.png` (original: `asset/logo/kc-monogram.png`), used only through
-  `src/components/Logo.astro`: header on every screen size and the mobile menu.
+- **Branding:** dark theme only. Brand red `#F60002`, white, and the yellow from their menu
+  boards as the accent. Fonts (owner's choice): Raleway for headings, Montserrat at weight 450 for
+  body. The logo is the red-and-yellow "KC" monogram, `src/assets/brand/logo-final.png` (original:
+  `asset/logo/kc-monogram.png`), used only through `src/components/Logo.astro`: header on every
+  screen size and the mobile menu.
 
 ## Design principles
 
@@ -81,7 +83,8 @@ Run it for: new pages or layouts, the menu viewer, anything touching the busines
 config/dependency changes, and any refactor across files. A copy tweak or class change doesn't
 need it.
 
-For visual changes, also look at the result. Run `npm run build && npm run preview`, then
+For visual changes, also look at the result. The owner watches the dev server on port 3000
+(`npx astro dev --background --host --port 3000`; it does not survive between sessions), so
 screenshot at mobile width (390×844) with `playwright-cli` and check it. Do the same at desktop
 width when layout is involved. Check that every call/social link points to the right number or
 profile, and that menu images stay legible on a phone.
