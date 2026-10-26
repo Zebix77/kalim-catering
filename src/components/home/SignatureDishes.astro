@@ -1,24 +1,22 @@
 ---
 import Highlight from '../Highlight.astro';
 import { Image } from 'astro:assets';
-// TODO: swap for real photos of each dish. For now each card zooms into a different part
-// of the buffet photo (`focus` is the point it zooms towards).
-import buffet from '../../assets/hero/hero-mobile.jpg';
+import chickenPulao from '../../assets/dishes/chicken-pulao.jpg';
+import chickenRoast from '../../assets/dishes/chicken-roast.jpg';
+import fishPakora from '../../assets/dishes/fish-pakora.jpg';
+import kebab from '../../assets/dishes/kebab.jpg';
+import meatCurry from '../../assets/dishes/meat-curry.jpg';
 
 const dishes = [
-  { name: 'Chicken Curry', group: 'Curries', focus: '28% 79%', zoom: 'scale-[2.1]' },
-  { name: 'Chicken Pilau', group: 'Rice', focus: '55% 61%', zoom: 'scale-[2.6]' },
-  { name: 'Shish Kebab', group: 'Starters', focus: '68% 53%', zoom: 'scale-[3]' },
-  { name: 'Samosa & Pakora', group: 'Starters', focus: '78% 47%', zoom: 'scale-[3.2]' },
+  { name: 'Meat Curry', group: 'Curries', photo: meatCurry },
+  { name: 'Chicken Pulao', group: 'Rice', photo: chickenPulao },
+  { name: 'Kebab', group: 'From the grill', photo: kebab },
+  { name: 'Fish Pakora', group: 'Starters', photo: fishPakora },
+  { name: 'Chicken Roast', group: 'From the grill', photo: chickenRoast },
 ];
 
-// Desktop bento: first dish is the large tile, the last spans the bottom row.
-const desktopCell = [
-  'md:col-span-1 md:row-span-2',
-  'md:col-span-1',
-  'md:col-span-1',
-  'md:col-span-2',
-];
+// Desktop bento: the first dish is the tall tile on the left, the other four fill a 2x2 grid.
+const desktopCell = ['md:row-span-2', '', '', '', ''];
 ---
 
 <section class="py-16 md:py-28">
@@ -52,12 +50,11 @@ const desktopCell = [
       >
         <div data-reveal-zoom class="absolute inset-0 group-hover:scale-110">
           <Image
-            src={buffet}
+            src={dish.photo}
             alt={dish.name}
             widths={[600, 1000]}
             sizes="(min-width: 768px) 40vw, 78vw"
-            class:list={['size-full object-cover', dish.zoom]}
-            style={`transform-origin:${dish.focus}`}
+            class="size-full object-cover"
           />
         </div>
         <div

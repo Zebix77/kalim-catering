@@ -23,8 +23,9 @@ business a digital presence. It is not a web shop.
   prompt. Source is the two wall boards (takeout + catering) only.
 - **Social:** link TikTok (their largest audience) and their other platforms. Don't hard-code
   follower counts that go stale.
-- **Media:** 5–10 photos at most, optimised through `astro:assets`. **No videos** (they belong on
-  the Google Business Profile).
+- **Media:** 5–10 photos at most, optimised through `astro:assets`. **No self-hosted video.**
+  Exception: four TikTok videos under the hero (`src/data/tiktok.ts`). They show stills only and
+  load TikTok's player on tap, playing uncropped at 9:16. No privacy note (owner's decision).
 - **Language:** English only, business casual tone. Describe the food as Pakistani, **never "Indian"**.
 - **Branding:** use the client's existing logo, colours and type. Don't invent a new visual direction.
   Brand red `#F60002`, white, and the yellow from their menu boards as the accent. **No logo is shown on the site

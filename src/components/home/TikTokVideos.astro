@@ -1,0 +1,253 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import Highlight from '../Highlight.astro';
+import { business } from '../../data/business';
+import { tiktokVideos } from '../../data/tiktok';
+
+const profileHref = business.socials.find((s) => s.label === 'TikTok')?.href ?? '#';
+---
+
+<section class="px-4 pt-16 pb-4 max-md:overflow-x-clip md:px-8 md:pt-24">
+  <div class="mx-auto mb-10 max-w-7xl lg:max-w-5xl">
+    <h2
+      data-reveal
+      class="font-display text-4xl leading-[1.1] font-semibold tracking-tight text-balance md:text-6xl"
+    >
+      See Us in <Highlight>Action</Highlight>
+    </h2>
+    <p
+      data-reveal
+      class="mt-6 max-w-xl text-lg leading-relaxed text-cream-200"
+      style="--delay:120ms"
+    >
+      From the first dish to the final setup, here's a glimpse of our catering in action.
+    </p>
+  </div>
+
+  <!--
+    Phone: 2x2 like a TikTok profile grid, cards "dealt" in from the sides, with a rotating
+    TikTok-style gradient border. Tablet and up: one row of four with the standard photo reveal.
+  -->
+  <ul class="mx-auto grid max-w-7xl grid-cols-2 gap-3 md:grid-cols-4 md:gap-5 lg:max-w-5xl">
+    {tiktokVideos.map((video, i) => (
+      <li
+        data-reveal="image"
+        data-reveal-mobile="deal"
+        class="max-md:animate-border-spin max-md:bg-[conic-gradient(from_var(--border-angle),#25f4ee,#6d5dfc,#c13cff,#fe2c55,#6d5dfc,#25f4ee)] max-md:p-[2px]"
+        style={`--delay:${i * 110}ms; --deal-x:${i % 2 === 0 ? '-44px' : '44px'}; --deal-rotate:${i % 2 === 0 ? '-7deg' : '7deg'}`}
+      >
+        <button
+          type="button"
+          data-video-open={video.id}
+          class="group relative block aspect-[9/16] w-full overflow-hidden rounded-xl bg-ink-800 max-md:rounded-[10px] transition duration-500 ease-out-expo hover:-translate-y-1 active:scale-[0.98]"
+          aria-label={`Play ${video.label}`}
+        >
+          <Image
+            src={video.poster}
+            alt=""
+            widths={[240, 400, 600]}
+            sizes="(min-width: 768px) 22vw, 46vw"
+            data-reveal-zoom
+            class="size-full object-cover transition-[scale] duration-700 ease-out-expo group-hover:scale-105"
+            style={`object-position:${video.posterPosition}`}
+          />
+          <span
+            class="absolute inset-0 bg-linear-to-t from-ink-950/60 via-transparent to-ink-950/20"
+            aria-hidden="true"
+          />
+          <span
+            class="absolute top-1/2 left-1/2 grid size-14 -translate-1/2 place-items-center rounded-xl bg-gold-400 text-ink-950 shadow-[0_10px_30px_-8px] shadow-black/70 transition duration-500 ease-out-expo group-hover:scale-110"
+            aria-hidden="true"
+          >
+            <Icon name="ph:play-fill" class="size-6 translate-x-px" />
+          </span>
+        </button>
+      </li>
+    ))}
+  </ul>
+
+  <div class="mt-8 flex justify-center" data-reveal>
+    <a
+      href={profileHref}
+      target="_blank"
+      rel="noopener"
+      class="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-white/20 px-6 font-medium whitespace-nowrap text-cream-50 transition duration-300 ease-out-expo hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/5 active:scale-[0.98]"
+    >
+      <Icon name="ph:tiktok-logo" class="size-5" aria-hidden="true" />
+      See more on TikTok
+    </a>
+  </div>
+</section>
+
+<!-- One shared viewer. The video always keeps its 9:16 shape and is sized to fit the screen. -->
+<dialog
+  data-video-dialog
+  aria-label="Video"
+  class="m-0 h-dvh max-h-none w-full max-w-none bg-ink-950/95 p-0 opacity-0 backdrop-blur-sm transition-[opacity,display,overlay] transition-discrete duration-300 backdrop:bg-black/80 open:opacity-100 starting:open:opacity-0"
+>
+  <div data-video-backdrop class="flex h-full flex-col items-center px-3 pt-3 pb-4">
+    <div class="flex w-full justify-end lg:fixed lg:top-4 lg:right-4 lg:w-auto">
+      <button
+        type="button"
+        data-video-close
+        class="grid size-11 place-items-center rounded-xl border border-white/15 bg-ink-950/80 text-cream-50 transition active:scale-95"
+        aria-label="Close video"
+      >
+        <Icon name="ph:x" class="size-6" aria-hidden="true" />
+      </button>
+    </div>
+
+    <div class="grid w-full flex-1 place-items-center py-3">
+      <!-- 9:16 frame sized from the screen: as tall as fits (minus the close button on phones), never wider. -->
+      <div
+        data-video-frame
+        class="relative aspect-[9/16] h-[min(calc(100dvh-7.5rem),calc((100vw-1.5rem)*16/9))] lg:h-[min(calc(100dvh-3rem),calc((100vw-1.5rem)*16/9))] overflow-hidden rounded-xl bg-ink-900"
+      >
+        <!-- The still shows (gently pulsing) until TikTok's player has loaded on top of it. -->
+        <img data-video-poster alt="" class="size-full animate-pulse object-cover" />
+
+        <!--
+          Tap-to-mute layer. Sits over TikTok's player (whose own controls are switched off) and
+          sends it mute/unmute commands. Hidden until the player says it's ready.
+        -->
+        <button
+          type="button"
+          data-video-sound
+          hidden
+          class="absolute inset-0 z-10 size-full cursor-pointer"
+          aria-label="Unmute video"
+          aria-pressed="true"
+        >
+          <!-- Flashes in the middle for a moment after each tap. -->
+          <span
+            data-sound-flash
+            class="absolute top-1/2 left-1/2 grid size-16 -translate-1/2 scale-75 place-items-center rounded-xl bg-ink-950/70 text-cream-50 opacity-0 backdrop-blur-md transition duration-300 ease-out-expo"
+            aria-hidden="true"
+          >
+            <Icon name="ph:speaker-high-fill" data-icon-on class="hidden size-8" />
+            <Icon name="ph:speaker-slash-fill" data-icon-off class="size-8" />
+          </span>
+          <!-- Stays visible while muted, so people know sound is one tap away. -->
+          <span
+            data-sound-hint
+            class="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-xl bg-ink-950/75 px-3 py-2 text-sm text-cream-50 backdrop-blur-md transition-opacity duration-300"
+            aria-hidden="true"
+          >
+            <Icon name="ph:speaker-slash-fill" class="size-4" />
+            Tap for sound
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  // TikTok's official embed player. Built only when someone taps a video, removed on close.
+  // Params: https://developers.tiktok.com/doc/embed-player
+  const PLAYER_PARAMS = new URLSearchParams({
+    autoplay: '1',
+    loop: '1',
+    controls: '0', // hides TikTok's buttons so a tap on the video is ours (mute/unmute)
+    rel: '0', // "more videos" shows the client's own videos, not random ones
+    music_info: '0',
+    description: '0',
+    native_context_menu: '0',
+  });
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-video-dialog]');
+  const frame = dialog?.querySelector<HTMLElement>('[data-video-frame]');
+  const poster = dialog?.querySelector<HTMLImageElement>('[data-video-poster]');
+  const sound = dialog?.querySelector<HTMLButtonElement>('[data-video-sound]');
+  const flash = sound?.querySelector<HTMLElement>('[data-sound-flash]');
+  const hint = sound?.querySelector<HTMLElement>('[data-sound-hint]');
+
+  let player: HTMLIFrameElement | null = null;
+  let muted = true;
+  let flashTimer: number | undefined;
+
+  /** Commands TikTok's player understands (see the docs link above). */
+  function send(type: 'mute' | 'unMute') {
+    player?.contentWindow?.postMessage({ type, 'x-tiktok-player': true }, '*');
+  }
+
+  function showSoundState(showFlash: boolean) {
+    if (!sound || !flash || !hint) return;
+    sound.setAttribute('aria-label', muted ? 'Unmute video' : 'Mute video');
+    sound.setAttribute('aria-pressed', String(muted));
+    flash.querySelector('[data-icon-on]')?.classList.toggle('hidden', muted);
+    flash.querySelector('[data-icon-off]')?.classList.toggle('hidden', !muted);
+    hint.classList.toggle('opacity-0', !muted);
+    if (!showFlash) return;
+    flash.classList.remove('opacity-0', 'scale-75');
+    window.clearTimeout(flashTimer);
+    flashTimer = window.setTimeout(() => flash.classList.add('opacity-0', 'scale-75'), 700);
+  }
+
+  // The player reports when it's ready and whenever its sound changes.
+  window.addEventListener('message', (event) => {
+    if (!player || event.source !== player.contentWindow) return;
+    const data = event.data as { type?: string; value?: unknown; 'x-tiktok-player'?: boolean };
+    if (!data?.['x-tiktok-player']) return;
+    if (data.type === 'onPlayerReady' && sound) sound.hidden = false;
+    if (data.type === 'onMute' && typeof data.value === 'boolean') {
+      muted = data.value;
+      showSoundState(false);
+    }
+  });
+
+  sound?.addEventListener('click', () => {
+    muted = !muted;
+    send(muted ? 'mute' : 'unMute');
+    showSoundState(true);
+  });
+
+  function openVideo(id: string, still: HTMLImageElement) {
+    if (!dialog || !frame || !poster) return;
+    poster.src = still.currentSrc || still.src;
+    poster.style.objectPosition = still.style.objectPosition;
+    poster.classList.add('animate-pulse');
+
+    player = document.createElement('iframe');
+    player.src = `https://www.tiktok.com/player/v1/${id}?${PLAYER_PARAMS}`;
+    player.title = 'TikTok video';
+    player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    player.allowFullscreen = true;
+    player.className = 'absolute inset-0 size-full opacity-0 transition-opacity duration-500';
+    const current = player;
+    current.addEventListener('load', () => {
+      current.classList.remove('opacity-0');
+      poster.classList.remove('animate-pulse');
+    });
+    // Browsers often start embedded video muted; the hint shows until we hear otherwise.
+    muted = true;
+    showSoundState(false);
+    frame.append(current);
+    dialog.showModal();
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-video-open]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const id = button.dataset.videoOpen;
+      const still = button.querySelector('img');
+      if (id && still) openVideo(id, still);
+    });
+  });
+
+  // Removing the player on close stops the sound and frees the memory.
+  dialog?.addEventListener('close', () => {
+    player?.remove();
+    player = null;
+    if (sound) sound.hidden = true;
+  });
+
+  dialog?.querySelector('[data-video-close]')?.addEventListener('click', () => dialog.close());
+  // Tapping the dark area around the video closes it.
+  dialog?.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+    if (target === dialog || !target.closest('[data-video-frame], [data-video-close]')) {
+      dialog.close();
+    }
+  });
+</script>
