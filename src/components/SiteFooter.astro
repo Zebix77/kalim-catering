@@ -1,5 +1,6 @@
 ---
 import Highlight from './Highlight.astro';
+import Logo from './Logo.astro';
 import { Icon } from 'astro-icon/components';
 import { business } from '../data/business';
 
@@ -8,7 +9,8 @@ const year = new Date().getFullYear();
 
 <footer class="border-t border-white/5 bg-ink-950 pt-16 pb-28 md:pb-16">
   <div class="mx-auto grid max-w-7xl gap-12 px-4 md:grid-cols-[1.5fr_1fr_1fr] md:px-8">
-    <div class="flex flex-col gap-4">
+    <div class="flex flex-col items-start gap-4">
+      <Logo class="h-14" loading="lazy" />
       <p class="font-display text-lg tracking-wide text-gold-400">{business.tagline}</p>
       <p class="max-w-xs text-sm leading-relaxed text-cream-400">
         Authentic <Highlight strong>halal</Highlight> Pakistani catering, freshly cooked in

@@ -32,7 +32,8 @@ business a digital presence. It is not a web shop.
   boards as the accent. Fonts (owner's choice): Raleway for headings, Montserrat at weight 450 for
   body. The logo is the red-and-yellow "KC" monogram, `src/assets/brand/logo-final.png` (original:
   `asset/logo/kc-monogram.png`), used only through `src/components/Logo.astro`: header on every
-  screen size and the mobile menu.
+  screen size, the mobile menu and the footer. The full business logo is
+  `asset/logo/Edit_logo_colors_2K_20261026153807.jpg`; the favicons in `public/` are made from `asset/logo/kc-monogram.png`.
 
 ## Design principles
 

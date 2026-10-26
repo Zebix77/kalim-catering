@@ -23,11 +23,13 @@ export const business = {
     postcode: 'B6 7EF',
   },
   hours: 'Takeaway open 7 days, 10am - 7pm',
-  // TODO: Instagram and Facebook URLs once the client shares them.
   socials: [
     { label: 'TikTok', href: 'https://www.tiktok.com/@kalimscatering', icon: 'ph:tiktok-logo' },
-    { label: 'Instagram', href: '#', icon: 'ph:instagram-logo' },
-    { label: 'Facebook', href: '#', icon: 'ph:facebook-logo' },
+    {
+      label: 'Instagram',
+      href: 'https://www.instagram.com/kalimscatering/',
+      icon: 'ph:instagram-logo',
+    },
   ] satisfies SocialLink[],
 } as const;
 
