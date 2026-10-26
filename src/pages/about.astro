@@ -4,22 +4,36 @@ import ReadyToOrder from '../components/ReadyToOrder.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<!-- TODO: replace the placeholder copy and description with the owner's About us text. -->
 <BaseLayout
   title="About us | Kalim Catering, Birmingham"
-  description="The story behind Kalim Catering, halal Pakistani catering in Birmingham."
+  description="Kalim Catering is run by Kalim Hussain, who has spent almost 20 years in catering and still works on the orders himself. Halal Pakistani catering in Birmingham."
 >
   <main class="pt-12 md:pt-20">
     <div class="mx-auto max-w-7xl px-4 md:px-8">
       <h1 class="animate-fade-up font-display text-5xl leading-[1.05] font-semibold tracking-tight md:text-7xl">
         About <Highlight>us</Highlight>
       </h1>
-      <p
-        class="mt-5 max-w-lg animate-fade-up text-lg leading-relaxed text-cream-200"
+
+      <div
+        class="mt-8 max-w-2xl animate-fade-up space-y-5 text-lg leading-relaxed text-cream-200"
         style="animation-delay: 120ms"
       >
-        Our story is coming soon.
-      </p>
+        <p>
+          Kalim Catering is run by Kalim Hussain, a Pakistani entrepreneur who has spent almost{' '}
+          <Highlight strong>20 years</Highlight> in the catering trade.
+        </p>
+        <p>
+          Two decades in, he still works on the orders himself most days. He confirms the details,
+          keeps an eye on the cooking and makes sure the food arrives on time and the way you asked
+          for it. The WhatsApp number on this site is his own mobile, so the person you speak to
+          when you book is usually the person seeing your order through.
+        </p>
+        <p>
+          Everything we serve is <Highlight strong>halal</Highlight> Pakistani food, cooked fresh in
+          our own kitchen in Birmingham. We cater any function, from a small family gathering to a
+          wedding of thousands.
+        </p>
+      </div>
     </div>
 
     <ReadyToOrder />

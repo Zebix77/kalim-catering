@@ -12,9 +12,9 @@ business a digital presence. It is not a web shop.
   business caters any kind of function, from small family gatherings to weddings of thousands.
   **No corporate events.** Never state minimum or maximum guest numbers, and never make the
   business look small.
-- **Pages:** home, menu and about us (`/about`, copy to come from the owner). Page links live in
-  `src/data/nav.ts` (mobile menu and footer). Keep it lean; the client is non-technical and can't
-  maintain content.
+- **Pages:** home, menu and about us (`/about`, Kalim Hussain's story; business registration
+  details are on hold until the client decides what to show). Page links live in `src/data/nav.ts`
+  (mobile menu and footer). Keep it lean; the client is non-technical and can't maintain content.
 - **Brand name is "Kalim Catering"** (no apostrophe-s). The site's tagline is **"There for Every
   Occasion"** (hero headline and footer). Don't use the old shop-sign slogan "Feast Without Limits".
 - **No "Contact us" pages or generic form flows.** Primary action: WhatsApp (Kalim's mobile,
