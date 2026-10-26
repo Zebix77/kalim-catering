@@ -28,9 +28,9 @@ business a digital presence. It is not a web shop.
   load TikTok's player on tap, playing uncropped at 9:16. No privacy note (owner's decision).
 - **Language:** English only, business casual tone. Describe the food as Pakistani, **never "Indian"**.
 - **Branding:** use the client's existing logo, colours and type. Don't invent a new visual direction.
-  Brand red `#F60002`, white, and the yellow from their menu boards as the accent. **No logo is shown on the site
-  for now** (owner's decision, plan changed). `src/components/Logo.astro` and
-  `src/assets/brand/logo.png` are kept but unused until the owner decides.
+  Brand red `#F60002`, white, and the yellow from their menu boards as the accent. The logo is the red-and-yellow
+  "KC" monogram, `src/assets/brand/logo-final.png` (original: `asset/logo/kc-monogram.png`), used only through
+  `src/components/Logo.astro`: header on every screen size and the mobile menu.
 
 ## Design principles
 
@@ -51,6 +51,9 @@ business a digital presence. It is not a web shop.
 - Styling lives in Tailwind classes on the element. Brand tokens (colours, fonts) go in the
   `@theme` block in `src/styles/global.css`. Don't add per-component CSS files or `<style>` blocks
   unless Tailwind can't express it.
+- `asset/` holds the untouched source files (client originals, hero, menu, logo, signature,
+  thumbnails), one folder each. The site never imports from it: cleaned, cropped copies live in
+  `src/assets/`, where Astro compresses them.
 - Business details (phone, socials, address, hours) live in one typed data file, not hard-coded
   in markup.
 - Don't add a UI framework (React, Vue, etc.) or a new dependency without asking. Interactive bits
