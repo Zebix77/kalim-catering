@@ -8,7 +8,7 @@ export interface SocialLink {
 
 export const business = {
   name: 'Kalim Catering',
-  tagline: 'Feast Without Limits',
+  tagline: 'There for Every Occasion',
   whatsapp: {
     display: '07476 871781',
     href: 'https://wa.me/447476871781',

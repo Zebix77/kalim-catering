@@ -1,4 +1,5 @@
 ---
+import Highlight from '../Highlight.astro';
 import { Image } from 'astro:assets';
 // TODO: swap for real photos of each dish. For now each card zooms into a different part
 // of the buffet photo (`focus` is the point it zooms towards).
@@ -26,14 +27,15 @@ const desktopCell = [
       data-reveal
       class="font-display text-4xl leading-[1.1] font-semibold tracking-tight md:text-6xl"
     >
-      Signature dishes
+      Our <Highlight>signature</Highlight> dishes
     </h2>
     <p
       data-reveal
       class="mt-6 max-w-xl text-lg leading-relaxed text-cream-200"
       style="--delay:120ms"
     >
-      The dishes guests come back for, cooked the way they are at home.
+      The dishes our regulars ask for again and again, <Highlight strong>cooked fresh</Highlight> in
+      our own kitchen.
     </p>
   </div>
 

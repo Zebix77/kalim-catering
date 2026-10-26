@@ -1,6 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { business } from '../data/business';
+import CallButton from './CallButton.astro';
 import Logo from './Logo.astro';
 import WhatsAppButton from './WhatsAppButton.astro';
 
@@ -29,17 +30,16 @@ const links = [
     'data-scrolled:border-b data-scrolled:border-white/5 data-scrolled:bg-ink-950/85 data-scrolled:backdrop-blur-md',
   ]}
 >
-  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:h-[72px] md:px-8">
-    <Logo />
+  <div class="mx-auto flex max-w-7xl items-center justify-end px-4 lg:justify-between py-4 md:px-8 md:py-3 lg:pt-5 lg:pb-3">
+    <!-- Logo is desktop-only for now (owner reviewing it before it goes on mobile). -->
+    <div class="hidden lg:block">
+      <Logo />
+    </div>
 
-    <nav class="hidden items-center gap-8 lg:flex" aria-label="Main">
-      {links.slice(1).map((link) => (
-        <a href={link.href} class="text-sm text-cream-200 transition-colors hover:text-gold-400">
-          {link.label}
-        </a>
-      ))}
-      <WhatsAppButton class="h-10 px-4 text-sm" />
-    </nav>
+    <!-- Desktop keeps the header clean: just the call button. -->
+    <div class="hidden lg:block">
+      <CallButton variant="header" />
+    </div>
 
     <button
       type="button"
@@ -58,9 +58,8 @@ const links = [
   aria-label="Navigation"
   class="m-0 h-dvh max-h-none w-full max-w-none bg-ink-950 p-0 text-cream-50 opacity-0 transition-[opacity,display,overlay] transition-discrete duration-300 backdrop:bg-black/70 open:opacity-100 starting:open:opacity-0"
 >
-  <div class="flex h-full flex-col px-4 pt-3 pb-8">
-    <div class="flex h-14 items-center justify-between">
-      <Logo />
+  <div class="flex h-full flex-col px-4 pb-8">
+    <div class="flex items-center justify-end py-4">
       <button
         type="button"
         data-menu-close

@@ -11,6 +11,7 @@
   --color-brand-600: #d90002; /* button fills: passes AA with white text */
   --color-brand-700: #b80002;
 
+  --color-gold-300: #fbe24d; /* hover state for gold fills */
   --color-gold-400: #f9d90f; /* sampled from the client's menu boards */
 
   --color-ink-950: #0b0b0c;

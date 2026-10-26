@@ -1,6 +1,6 @@
 # Kalim Catering website
 
-Marketing site for a halal Pakistani/Indian caterer in Birmingham, UK. Its job is to give the
+Marketing site for a halal Pakistani caterer in Birmingham, UK. Its job is to give the
 business a digital presence. It is not a web shop.
 
 @AGENTS.md
@@ -13,8 +13,8 @@ business a digital presence. It is not a web shop.
   **No corporate events.** Never state minimum or maximum guest numbers, and never make the
   business look small.
 - **Pages:** home and menu. Keep it lean; the client is non-technical and can't maintain content.
-- **Brand name is "Kalim Catering"** (no apostrophe-s). Existing tagline on their shop sign:
-  "Feast Without Limits".
+- **Brand name is "Kalim Catering"** (no apostrophe-s). The site's tagline is **"There for Every
+  Occasion"** (hero headline and footer). Don't use the old shop-sign slogan "Feast Without Limits".
 - **No "Contact us" pages or generic form flows.** Primary action: WhatsApp (Kalim's mobile,
   07476 871781). Secondary: view the menu. A floating call button dials the shop landline
   (0121 327 1763) and stays on screen on mobile.
@@ -25,15 +25,18 @@ business a digital presence. It is not a web shop.
   follower counts that go stale.
 - **Media:** 5–10 photos at most, optimised through `astro:assets`. **No videos** (they belong on
   the Google Business Profile).
-- **Language:** English only.
+- **Language:** English only, business casual tone. Describe the food as Pakistani, **never "Indian"**.
 - **Branding:** use the client's existing logo, colours and type. Don't invent a new visual direction.
-  Brand red `#F60002`, white, and the yellow from their menu boards as the accent. The "KC" serif
-  monogram and classical serif wordmark come from the shop sign and business card.
+  Brand red `#F60002`, white, and the yellow from their menu boards as the accent. **No logo is shown on the site
+  for now** (owner's decision, plan changed). `src/components/Logo.astro` and
+  `src/assets/brand/logo.png` are kept but unused until the owner decides.
 
 ## Design principles
 
 - **Premium, never bland.** Small, purposeful motion: text fades in on load, sections reveal on
   scroll, buttons and cards respond to touch/hover.
+- **Highlighted words:** one or two key words per line in brand red (e.g. "halal", "any")
+  via `src/components/Highlight.astro`. Gold on the red block. Never more than one per line.
 - **Rounded corners: 12px** on cards, images and buttons. Keep it consistent.
 - Motion is built in-house (CSS transitions + a small `IntersectionObserver` script), no animation
   library unless something genuinely needs one.

@@ -1,7 +1,7 @@
 ---
+import Highlight from './Highlight.astro';
 import { Icon } from 'astro-icon/components';
 import { business } from '../data/business';
-import Logo from './Logo.astro';
 
 const year = new Date().getFullYear();
 ---
@@ -9,10 +9,10 @@ const year = new Date().getFullYear();
 <footer class="border-t border-white/5 bg-ink-950 pt-16 pb-28 md:pb-16">
   <div class="mx-auto grid max-w-7xl gap-12 px-4 md:grid-cols-[1.5fr_1fr_1fr] md:px-8">
     <div class="flex flex-col gap-4">
-      <Logo />
       <p class="font-display text-lg tracking-wide text-gold-400">{business.tagline}</p>
       <p class="max-w-xs text-sm leading-relaxed text-cream-400">
-        Authentic halal Pakistani and Indian catering, cooked in Birmingham.
+        Authentic <Highlight strong>halal</Highlight> Pakistani catering, freshly cooked in
+        Birmingham.
       </p>
     </div>
 
@@ -30,12 +30,12 @@ const year = new Date().getFullYear();
         {business.hours}
       </p>
       <a href="/menu" class="mt-2 text-cream-50 underline-offset-4 hover:underline">
-        See the menu
+        See menu
       </a>
     </div>
 
     <div class="flex flex-col gap-4">
-      <p class="text-sm text-cream-200">Follow our kitchen</p>
+      <p class="text-sm text-cream-200">Follow us</p>
       <div class="flex gap-3">
         {business.socials.map((social) => (
           <a

@@ -1,24 +1,26 @@
 ---
-// Placeholder until the client's SVG logo arrives. Mirrors the shop sign: KC monogram + wordmark.
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo-final.png';
 import { business } from '../data/business';
 
 interface Props {
+  /** Height utility for the logo; width follows the image's aspect ratio. */
   class?: string;
 }
 
-const { class: className } = Astro.props;
+const { class: className = 'h-[58px]' } = Astro.props;
 ---
 
-<a href="/" class:list={['group flex items-center gap-3', className]} aria-label={business.name}>
-  <span
-    class="grid size-10 place-items-center rounded-xl bg-cream-50 font-display text-lg font-bold text-brand-500 transition-transform duration-300 ease-out-expo group-hover:scale-105"
-    aria-hidden="true"
-  >
-    KC
-  </span>
-  <span class="font-display text-sm leading-tight font-semibold tracking-[0.12em] text-cream-50">
-    KALIM
-    <br />
-    CATERING
-  </span>
+<a href="/" class="group inline-flex shrink-0 items-center" aria-label={`${business.name} home`}>
+  <Image
+    src={logo}
+    alt={business.name}
+    widths={[96, 192, 288]}
+    sizes="64px"
+    loading="eager"
+    class:list={[
+      'w-auto transition-transform duration-300 ease-out-expo group-hover:scale-[1.03]',
+      className,
+    ]}
+  />
 </a>

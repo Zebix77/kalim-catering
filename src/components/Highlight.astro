@@ -1,0 +1,18 @@
+---
+// Accent for one or two key words in a line (e.g. "halal", "any"). Use sparingly: max one per line.
+interface Props {
+  /** `brand` = red, for dark backgrounds. `gold` = yellow, for the red block. */
+  tone?: 'brand' | 'gold';
+  /** Body-size text: bolder and a touch lighter red so it keeps AA contrast. */
+  strong?: boolean;
+}
+
+const { tone = 'brand', strong = false } = Astro.props;
+
+const toneClass =
+  tone === 'gold' ? 'text-gold-400' : strong ? 'font-semibold text-brand-400' : 'text-brand-500';
+---
+
+<span class={toneClass}>
+  <slot />
+</span>

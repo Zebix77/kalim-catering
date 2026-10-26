@@ -1,4 +1,5 @@
 ---
+import Highlight from '../Highlight.astro';
 import { functionTypes } from '../../data/business';
 
 // Rendered twice so the marquee loops seamlessly; the copy is hidden from screen readers.
@@ -11,14 +12,15 @@ const loops = [false, true];
       data-reveal
       class="max-w-3xl font-display text-4xl leading-[1.1] font-semibold tracking-tight text-balance md:text-6xl"
     >
-      Catering for <span class="text-brand-500">any</span> function
+      Catering for <Highlight>any</Highlight> function
     </h2>
     <p
       data-reveal
       class="mt-6 max-w-xl text-lg leading-relaxed text-cream-200"
       style="--delay:120ms"
     >
-      Whatever the occasion and however many guests, our kitchen cooks for it.
+      A mehndi, a walima or a family get-together. Whatever the occasion and however many guests,
+      we'll take care of the food.
     </p>
   </div>
 
