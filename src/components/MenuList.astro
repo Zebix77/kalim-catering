@@ -1,5 +1,6 @@
 ---
 import Highlight from './Highlight.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
 import { menuGroups, menuPackages } from '../data/menu';
 ---
 
@@ -35,8 +36,12 @@ import { menuGroups, menuPackages } from '../data/menu';
     </div>
 
     <h3 data-reveal class="mt-10 font-display text-xl font-semibold">
-      Catering packages
+      Popular packages
     </h3>
+    <p data-reveal class="mt-2 max-w-xl text-sm leading-relaxed text-cream-400">
+      Use these as a starting point. Every dish on the catering menu is also sold by the kilo or by
+      the piece, so you can build your own menu in whatever quantities you need.
+    </p>
     <ul class="mt-4 grid gap-4 sm:grid-cols-3">
       {menuPackages.map((pack, index) => (
         <li
@@ -49,5 +54,22 @@ import { menuGroups, menuPackages } from '../data/menu';
         </li>
       ))}
     </ul>
+
+    <!-- Flexible orders go to WhatsApp, where the details get worked out. -->
+    <div
+      data-reveal
+      class="mt-10 flex flex-col gap-6 rounded-xl border border-gold-400/30 bg-ink-900 p-6 md:flex-row md:items-center md:justify-between md:p-8"
+    >
+      <div class="max-w-xl">
+        <h3 class="font-display text-2xl font-semibold tracking-tight">
+          Planning something <Highlight>big</Highlight>?
+        </h3>
+        <p class="mt-2 leading-relaxed text-cream-200">
+          Send us your date, rough guest numbers and the dishes you like on WhatsApp. We'll come
+          back to you with a menu and a price.
+        </p>
+      </div>
+      <WhatsAppButton class="shrink-0" />
+    </div>
   </div>
 </section>
