@@ -23,6 +23,8 @@ export const business = {
     postcode: 'B6 7EF',
   },
   hours: 'Takeout open 7 days, 10am - 7pm',
+  // The same hours (every day) in 24-hour time, for the business details search engines read.
+  openingHours: { opens: '10:00', closes: '19:00' },
   socials: [
     { label: 'TikTok', href: 'https://www.tiktok.com/@kalimscatering', icon: 'ph:tiktok-logo' },
     {

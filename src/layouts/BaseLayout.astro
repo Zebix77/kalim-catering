@@ -4,15 +4,22 @@ import '../styles/global.css';
 import CallButton from '../components/CallButton.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import { business } from '../data/business';
 
 interface Props {
   title: string;
   description: string;
   /** Header floats transparently over a full-bleed hero. */
   overlayHeader?: boolean;
+  /** Keep the page out of search results (the 404 page). */
+  noindex?: boolean;
 }
 
-const { title, description, overlayHeader = false } = Astro.props;
+const { title, description, overlayHeader = false, noindex = false } = Astro.props;
+
+// The address search engines should treat as the real one for this page. Pages build as
+// menu.html, so drop the extension (and "index") to match the links: /menu, and / for home.
+const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site);
 ---
 
 <!doctype html>
@@ -22,6 +29,16 @@ const { title, description, overlayHeader = false } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0b0b0c" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+
+    <!-- Link previews when the site is shared (WhatsApp, Instagram, etc.). Preview image to come. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" href="/favicon.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

@@ -1,0 +1,11 @@
+// Cloudflare Workers config: serves the built static site from dist/. No Worker code runs.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kalim-catering",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown addresses get dist/404.html with a 404 status.
+    "not_found_handling": "404-page",
+  },
+}

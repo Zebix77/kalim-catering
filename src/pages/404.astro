@@ -1,0 +1,41 @@
+---
+import Highlight from '../components/Highlight.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found | Kalim Catering"
+  description="This page doesn't exist. See the Kalim Catering menu or message us on WhatsApp."
+  noindex
+>
+  <main class="pt-12 pb-24 md:pt-20 md:pb-32">
+    <div class="mx-auto max-w-7xl px-4 md:px-8">
+      <p class="animate-fade-up font-display text-sm font-semibold tracking-[0.2em] text-gold-400">
+        404
+      </p>
+      <h1 class="mt-3 animate-fade-up font-display text-5xl leading-[1.05] font-semibold tracking-tight md:text-7xl">
+        Page not <Highlight>found</Highlight>
+      </h1>
+      <p
+        class="mt-5 max-w-lg animate-fade-up text-lg leading-relaxed text-cream-200"
+        style="animation-delay: 120ms"
+      >
+        This page doesn't exist or has moved. The menu is a good place to start, or message us on
+        WhatsApp.
+      </p>
+      <div
+        class="mt-8 flex animate-fade-up flex-col gap-3 sm:flex-row"
+        style="animation-delay: 240ms"
+      >
+        <a
+          href="/menu"
+          class="inline-flex h-12 items-center justify-center rounded-xl bg-gold-400 px-6 font-semibold whitespace-nowrap text-ink-950 shadow-[0_10px_30px_-10px] shadow-gold-400/50 transition duration-300 ease-out-expo hover:-translate-y-0.5 hover:bg-gold-300 active:scale-[0.98]"
+        >
+          See menu
+        </a>
+        <WhatsAppButton />
+      </div>
+    </div>
+  </main>
+</BaseLayout>

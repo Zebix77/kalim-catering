@@ -54,7 +54,13 @@ business a digital presence. It is not a web shop.
 ## Stack
 
 - Astro (static output) + TypeScript (strict, plus `noUncheckedIndexedAccess`) + Tailwind CSS v4.
-- Deployed to Cloudflare as static files from `dist/`. No SSR adapter unless a feature needs it.
+- Deployed to Cloudflare Workers as static assets from `dist/` (`wrangler.jsonc`, no Worker code,
+  no SSR adapter unless a feature needs it). Build command `npm run verify`. `public/_headers` sets
+  caching and security headers; unknown URLs get `src/pages/404.astro`. Pages build as `menu.html`
+  with no trailing slash, so links stay `/menu` and `/about`.
+- `site` in `astro.config.mjs` is a placeholder (`kalimcatering.example`) until the domain is
+  known. The sitemap, `robots.txt`, canonical URLs and the business schema (`BusinessSchema.astro`)
+  all read it, so the real domain is a one-line change. The link preview image is still to come.
 - Styling lives in Tailwind classes on the element. Brand tokens (colours, fonts) go in the
   `@theme` block in `src/styles/global.css`. Don't add per-component CSS files or `<style>` blocks
   unless Tailwind can't express it.
@@ -68,14 +74,16 @@ business a digital presence. It is not a web shop.
 
 ## Commands
 
-| Command            | What it does                                                   |
-| ------------------ | -------------------------------------------------------------- |
-| `npm run dev`      | Local dev server                                               |
-| `npm run verify`   | **The quality gate.** Format check → lint → type check → build |
-| `npm run lint:fix` | Auto-fix lint issues                                           |
-| `npm run format`   | Auto-format everything (Prettier, sorts Tailwind classes)      |
-| `npm run check`    | `astro check`, TypeScript errors in `.astro` and `.ts` files   |
-| `npm run build`    | Production build to `dist/`                                    |
+| Command                      | What it does                                                       |
+| ---------------------------- | ------------------------------------------------------------------ |
+| `npm run dev`                | Local dev server                                                   |
+| `npm run verify`             | **The quality gate.** Format check → lint → type check → build     |
+| `npm run lint:fix`           | Auto-fix lint issues                                               |
+| `npm run format`             | Auto-format everything (Prettier, sorts Tailwind classes)          |
+| `npm run check`              | `astro check`, TypeScript errors in `.astro` and `.ts` files       |
+| `npm run build`              | Production build to `dist/`                                        |
+| `npm run preview:cloudflare` | Serve `dist/` on Cloudflare's local runtime (build first)          |
+| `npm run deploy`             | Deploy `dist/` with Wrangler (needs the client's Cloudflare login) |
 
 ## Verification policy
 

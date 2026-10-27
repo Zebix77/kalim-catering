@@ -1,0 +1,42 @@
+---
+import { business } from '../data/business';
+
+// Structured business details (schema.org) that search engines read for local results.
+// Everything comes from the business data file; the site address comes from `site` in the config.
+const site = Astro.site?.href;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FoodEstablishment',
+  name: business.name,
+  description: 'Halal Pakistani catering and takeout in Birmingham, for any function.',
+  url: site,
+  logo: site && new URL('/favicon.png', site).href,
+  // Main number: Kalim's mobile (the WhatsApp number). The shop landline is the second contact.
+  telephone: business.whatsapp.href.replace('https://wa.me/', '+'),
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: business.phone.href.replace('tel:', ''),
+    contactType: 'customer service',
+    areaServed: 'GB',
+    availableLanguage: 'English',
+  },
+  servesCuisine: ['Pakistani', 'Halal'],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: business.address.street,
+    addressLocality: business.address.city,
+    postalCode: business.address.postcode,
+    addressCountry: 'GB',
+  },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: business.openingHours.opens,
+    closes: business.openingHours.closes,
+  },
+  sameAs: business.socials.map((social) => social.href),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
