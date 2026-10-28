@@ -25,7 +25,8 @@ business a digital presence. It is not a web shop.
   Updating the menu means swapping an image file. Source is the two wall boards (takeout +
   catering) only. After the menu, show a "ready to order" prompt. Below that, the menu page lists
   the dish names and the three catering package prices as text, mainly for search engines
-  (`src/data/menu.ts`); keep it in step with the boards.
+  (`src/data/menu.ts`); keep it in step with the boards. Tandoori roast and seekh kebab are
+  confirmed by the client but not on the boards, so they appear in that list only.
 - **Social:** link TikTok (their largest audience) and their other platforms. Don't hard-code
   follower counts that go stale.
 - **Media:** 5–10 photos at most, optimised through `astro:assets`. **No self-hosted video.**

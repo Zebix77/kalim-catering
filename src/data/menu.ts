@@ -1,6 +1,6 @@
-// Dish names from the client's menu boards, shown as text under the menu so search engines can
-// read them. The boards stay the source of truth: if a dish or package price changes there,
-// change it here too.
+// Dish names from the client's menu boards (plus tandoori roast and seekh kebab, which the client
+// confirmed), shown as text under the menu so search engines can read them. The boards stay the
+// source of truth: if a dish or package price changes there, change it here too.
 
 export interface MenuGroup {
   title: string;
@@ -17,7 +17,9 @@ export const menuGroups: readonly MenuGroup[] = [
     title: 'Starters',
     items: [
       'Roast chicken',
+      'Tandoori roast',
       'Shish kebab',
+      'Seekh kebab',
       'Vegetable samosa',
       'Chicken samosa',
       'Meat samosa',
