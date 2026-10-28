@@ -35,10 +35,10 @@ business a digital presence. It is not a web shop.
 - **Language:** English only, business casual tone. Describe the food as Pakistani, **never "Indian"**.
 - **Branding:** dark theme only. Brand red `#F60002`, white, and the yellow from their menu
   boards as the accent. Fonts (owner's choice): Raleway for headings, Montserrat at weight 450 for
-  body. The logo is the red-and-yellow "KC" monogram, `src/assets/brand/logo-final.png` (original:
-  `asset/logo/kc-monogram.png`), used only through `src/components/Logo.astro`: header on every
-  screen size, the mobile menu and the footer. The full business logo is
-  `asset/logo/Edit_logo_colors_2K_20261026153807.jpg`; the favicons in `public/` are made from `asset/logo/kc-monogram.png`.
+  body. The logo is the red rounded square with a white "KC" (the client's choice, replacing the
+  red-and-yellow monogram), `src/assets/brand/logo-final.png` (original:
+  `asset/logo/kc-red-square.png`), used only through `src/components/Logo.astro`: header on every
+  screen size, the mobile menu and the footer. The favicons in `public/` are made from the same file.
 
 ## Design principles
 
@@ -61,13 +61,15 @@ business a digital presence. It is not a web shop.
   with no trailing slash, so links stay `/menu` and `/about`.
 - The domain is `kalimcatering.uk` (no `www`), set as `site` in `astro.config.mjs`. The sitemap,
   `robots.txt`, canonical URLs and the business schema (`BusinessSchema.astro`) all read it. The
-  link preview image is still to come.
+  link preview image is `public/og-image-light.jpg` (1200×630, original in `asset/social/`);
+  WhatsApp caches it by URL, so a new image needs a new file name.
 - Styling lives in Tailwind classes on the element. Brand tokens (colours, fonts) go in the
   `@theme` block in `src/styles/global.css`. Don't add per-component CSS files or `<style>` blocks
   unless Tailwind can't express it.
 - `asset/` holds the untouched source files (client originals, hero, menu, logo, signature,
-  thumbnails), one folder each. The site never imports from it: cleaned, cropped copies live in
-  `src/assets/`, where Astro compresses them.
+  social, thumbnails), one folder each. The site never imports from it: cleaned, cropped copies live in
+  `src/assets/`, where Astro compresses them. `old-logos/` keeps the retired red-and-yellow logo
+  and its previews for reference; nothing uses them.
 - Business details (phone, socials, address, hours) live in one typed data file, not hard-coded
   in markup.
 - Don't add a UI framework (React, Vue, etc.) or a new dependency without asking. Interactive bits
