@@ -9,6 +9,12 @@ const schema = {
   '@context': 'https://schema.org',
   '@type': 'FoodEstablishment',
   name: business.name,
+  legalName: business.company.legalName,
+  identifier: {
+    '@type': 'PropertyValue',
+    propertyID: 'Companies House company number',
+    value: business.company.number,
+  },
   description: 'Halal Pakistani catering and takeout in Birmingham, for any function.',
   url: site,
   logo: site && new URL('/favicon.png', site).href,

@@ -22,6 +22,14 @@ export const business = {
     city: 'Birmingham',
     postcode: 'B6 7EF',
   },
+  // Companies House record, shown in the footer (a legal requirement for a limited company's
+  // website) and in the business details search engines read. Must match the register exactly.
+  company: {
+    legalName: "Kalim's Catering Ltd",
+    number: '12691808',
+    jurisdiction: 'England and Wales',
+    registeredOffice: '113 Electric Avenue, Birmingham B6 7EF',
+  },
   hours: 'Takeout open 7 days, 10am - 7pm',
   // The same hours (every day) in 24-hour time, for the business details search engines read.
   openingHours: { opens: '10:00', closes: '19:00' },
