@@ -59,9 +59,9 @@ business a digital presence. It is not a web shop.
   no SSR adapter unless a feature needs it). Build command `npm run verify`. `public/_headers` sets
   caching and security headers; unknown URLs get `src/pages/404.astro`. Pages build as `menu.html`
   with no trailing slash, so links stay `/menu` and `/about`.
-- `site` in `astro.config.mjs` is a placeholder (`kalimcatering.example`) until the domain is
-  known. The sitemap, `robots.txt`, canonical URLs and the business schema (`BusinessSchema.astro`)
-  all read it, so the real domain is a one-line change. The link preview image is still to come.
+- The domain is `kalimcatering.uk` (no `www`), set as `site` in `astro.config.mjs`. The sitemap,
+  `robots.txt`, canonical URLs and the business schema (`BusinessSchema.astro`) all read it. The
+  link preview image is still to come.
 - Styling lives in Tailwind classes on the element. Brand tokens (colours, fonts) go in the
   `@theme` block in `src/styles/global.css`. Don't add per-component CSS files or `<style>` blocks
   unless Tailwind can't express it.

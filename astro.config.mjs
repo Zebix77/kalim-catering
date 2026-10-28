@@ -9,9 +9,8 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  // TODO: the real domain once it's known. `.example` is reserved, so this can never be a live
-  // address. The sitemap, canonical URLs and the address in the business details all come from it.
-  site: 'https://kalimcatering.example',
+  // The live domain. The sitemap, robots.txt, canonical URLs and the business details all use it.
+  site: 'https://kalimcatering.uk',
 
   // Pages build as menu.html (not menu/index.html) so /menu is served directly on Cloudflare,
   // matching the site's links, the sitemap and the canonical URLs, with no redirect.
