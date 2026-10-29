@@ -83,10 +83,20 @@ const year = new Date().getFullYear();
 
   <div class="mx-auto mt-16 max-w-7xl px-4 md:px-8">
     <div class="space-y-2 border-t border-white/5 pt-6 text-xs leading-relaxed text-cream-400">
-      <p>{`© ${year} ${business.name}`}</p>
+      <p>
+        © <span data-year>{year}</span> {business.name}
+      </p>
       <p class="max-w-3xl">
         {`${business.name} is a trading name of ${business.company.legalName}. Registered in ${business.company.jurisdiction}, company number ${business.company.number}. Registered office: ${business.company.registeredOffice}.`}
       </p>
     </div>
   </div>
 </footer>
+
+<script>
+  // The year above is set at build time; refresh it from the visitor's clock so it never goes
+  // stale between deploys. If this doesn't run, the build year still shows.
+  document.querySelectorAll('[data-year]').forEach((el) => {
+    el.textContent = String(new Date().getFullYear());
+  });
+</script>
