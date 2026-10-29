@@ -1,0 +1,8 @@
+# Read by Cloudflare when serving the site; not published as a file.
+
+# Short link to the Google review box, for WhatsApp messages and print. 302 (temporary) so a
+# changed Google link takes effect straight away instead of being remembered by browsers.
+/review https://g.page/r/CT3JW-xXygZWEBM/review 302
+/review/ https://g.page/r/CT3JW-xXygZWEBM/review 302
+/reviews https://g.page/r/CT3JW-xXygZWEBM/review 302
+/reviews/ https://g.page/r/CT3JW-xXygZWEBM/review 302

@@ -59,8 +59,9 @@ business a digital presence. It is not a web shop.
 - Astro (static output) + TypeScript (strict, plus `noUncheckedIndexedAccess`) + Tailwind CSS v4.
 - Deployed to Cloudflare Workers as static assets from `dist/` (`wrangler.jsonc`, no Worker code,
   no SSR adapter unless a feature needs it). Build command `npm run verify`. `public/_headers` sets
-  caching and security headers; unknown URLs get `src/pages/404.astro`. Pages build as `menu.html`
-  with no trailing slash, so links stay `/menu` and `/about`.
+  caching and security headers; `public/_redirects` sends `/review` to the Google review box
+  (linked in the footer, used in WhatsApp follow-ups); unknown URLs get `src/pages/404.astro`.
+  Pages build as `menu.html` with no trailing slash, so links stay `/menu` and `/about`.
 - The domain is `kalimcatering.uk` (no `www`), set as `site` in `astro.config.mjs`. The sitemap,
   `robots.txt`, canonical URLs and the business schema (`BusinessSchema.astro`) all read it. The
   link preview image is `public/og-image-light.jpg` (1200×630, original in `asset/social/`);
